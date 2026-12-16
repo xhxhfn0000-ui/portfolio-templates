@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>상품 — 모란 플라워</title>
+<meta name="description" content="꽃다발, 화분, 정기구독, 웨딩·행사 플라워 상품 목록">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<div class="hub-bar"><div class="container"><a href="../index.html">← 포트폴리오 허브로 돌아가기</a><span>업종별 웹사이트 샘플</span></div></div>
+<header class="site-header">
+  <div class="container nav">
+    <a class="logo" href="index.html" aria-label="모란 플라워 홈"><span class="logo-mark" aria-hidden="true"></span><span>모란 플라워<small>MORAN FLOWER</small></span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="menu">
+      <li><a href="index.html">홈</a></li>
+      <li><a href="shop.html" aria-current="page">상품</a></li>
+      <li><a href="index.html#services">서비스</a></li>
+      <li><a href="index.html#visit">매장 안내</a></li>
+      <li><a class="btn btn-primary btn-sm" href="order.html">주문·예약</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero"><div class="container"><h1>상품</h1><p>카드를 눌러 구성과 가격을 자세히 확인해 보세요.</p></div></section>
+  <section class="section" style="padding-top:32px">
+    <div class="container">
+      <div class="filters" role="group" aria-label="상품 카테고리">
+        <button type="button" class="chip" data-cat="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-cat="bouquet" aria-pressed="false">꽃다발</button>
+        <button type="button" class="chip" data-cat="plant" aria-pressed="false">화분</button>
+        <button type="button" class="chip" data-cat="subscription" aria-pressed="false">정기구독</button>
+        <button type="button" class="chip" data-cat="wedding" aria-pressed="false">웨딩·행사</button>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+      <div class="grid grid-products" id="productGrid"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box">
+    <button type="button" class="modal-close" data-close aria-label="닫기">×</button>
+    <div id="modalImg"></div>
+    <div class="modal-body">
+      <span class="cat" id="modalCat"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="price" id="modalPrice"></div>
+      <p id="modalDesc"></p>
+      <ul id="modalList"></ul>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="modalOrder" href="order.html">이 상품으로 주문·예약</a>
+        <button type="button" class="btn btn-ghost" data-close>닫기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><h3>모란 플라워</h3><p>매일 아침 들여오는 신선한 꽃으로<br>마음을 전합니다.</p></div>
+    <div><h3>바로가기</h3><ul><li><a href="shop.html">상품</a></li><li><a href="order.html">주문·예약</a></li><li><a href="../index.html">포트폴리오 허브</a></li></ul></div>
+    <div><h3>문의</h3><ul><li>02-1234-5678</li><li>hello@moran-flower.example</li><li>@moran_flower</li></ul></div>
+  </div>
+  <div class="container copy">© <span id="year">2026</span> 모란 플라워 (가상 업체 · 포트폴리오 샘플)</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

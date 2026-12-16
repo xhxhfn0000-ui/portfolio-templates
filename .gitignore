@@ -1,0 +1,8 @@
+.DS_Store
+*.mov
+*.fileloc
+interior/quotation.html
+interior/quotation.png
+interior/ChatGPT*.png
+interior/images/hero.png
+.claude/

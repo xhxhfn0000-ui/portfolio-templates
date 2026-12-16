@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업종별 웹사이트 템플릿 포트폴리오</title>
+<meta name="description" content="인테리어, 병원, 펜션, 학원 등 업종별로 제작한 웹사이트 템플릿 모음입니다.">
+<style>
+  :root { --bg:#f7f5f2; --ink:#1c1c1c; --sub:#6b6b6b; --line:#e4e0da; --accent:#1c1c1c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  header { max-width:1100px; margin:0 auto; padding:96px 24px 48px; }
+  header p.eyebrow { font-size:13px; letter-spacing:.12em; color:var(--sub); text-transform:uppercase; margin-bottom:16px; }
+  header h1 { font-size:clamp(28px,5vw,44px); line-height:1.25; font-weight:700; letter-spacing:-.02em; }
+  header p.lead { margin-top:20px; color:var(--sub); max-width:560px; }
+  main { max-width:1100px; margin:0 auto; padding:0 24px 96px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:24px; }
+  .card { display:block; background:#fff; border:1px solid var(--line); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-4px); box-shadow:0 12px 32px rgba(0,0,0,.08); }
+  .thumb { aspect-ratio:16/10; display:flex; align-items:flex-end; padding:16px; color:#fff; font-weight:600; font-size:14px; }
+  .body { padding:20px; }
+  .body h2 { font-size:18px; margin-bottom:6px; }
+  .body p { font-size:14px; color:var(--sub); }
+  .tags { margin-top:14px; display:flex; flex-wrap:wrap; gap:6px; }
+  .tags span { font-size:12px; padding:3px 10px; border-radius:99px; background:var(--bg); color:var(--sub); }
+  .card.soon { opacity:.55; pointer-events:none; }
+  .badge { display:inline-block; font-size:11px; padding:2px 8px; border-radius:99px; background:var(--ink); color:#fff; margin-left:8px; vertical-align:middle; }
+  footer { border-top:1px solid var(--line); text-align:center; padding:32px 24px; color:var(--sub); font-size:13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Website Templates</p>
+  <h1>업종에 맞춰 설계한<br>웹사이트 템플릿</h1>
+  <p class="lead">문의와 예약이 실제로 들어오는 구조로 만들었습니다. 업종을 선택해 직접 둘러보세요.</p>
+</header>
+
+<main>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© 2026 Portfolio · 제작 문의는 메일로 연락 주세요.</footer>
+
+<script>
+  /* ===== 템플릿 추가 방법 =====
+     새 업종을 만들면 아래 배열에 한 줄만 추가하세요.
+     path는 폴더명, ready가 false면 '준비중'으로 표시됩니다. */
+  const TEMPLATES = [
+    { path:"interior", name:"인테리어 / 시공", desc:"시공 사례 중심, 견적 문의 연결", tags:["포트폴리오","견적문의"], color:"linear-gradient(135deg,#8b7355,#c9b79c)", ready:true },
+    { path:"clinic",   name:"병원 / 의원",     desc:"진료 안내와 상담 예약",         tags:["신뢰감","예약"],         color:"linear-gradient(135deg,#2f6f73,#8cc7c4)", ready:false },
+    { path:"pension",  name:"펜션 / 글램핑",   desc:"객실 소개와 직접 예약",         tags:["감성","직접예약"],       color:"linear-gradient(135deg,#3f5d45,#a5c09a)", ready:false },
+    { path:"academy",  name:"학원 / 교습소",   desc:"커리큘럼과 상담 신청",         tags:["정보형","상담신청"],     color:"linear-gradient(135deg,#d9822b,#f2c078)", ready:false },
+    { path:"office",   name:"세무 / 법무 사무소", desc:"전문가 소개와 상담 문의",    tags:["전문성","상담문의"],     color:"linear-gradient(135deg,#243b55,#6d86a8)", ready:false },
+    { path:"flower",   name:"꽃집 / 플로리스트", desc:"상품 소개와 주문·예약 문의",  tags:["감성","주문예약"],       color:"linear-gradient(135deg,#c2677f,#f2b8c6)", ready:true }
+  ];
+
+  const grid = document.getElementById("grid");
+  grid.innerHTML = TEMPLATES.map(t => `
+    <a class="card ${t.ready ? "" : "soon"}" href="${t.ready ? t.path + "/index.html" : "#"}">
+      <div class="thumb" style="background:${t.color}">${t.name}</div>
+      <div class="body">
+        <h2>${t.name}${t.ready ? "" : '<span class="badge">준비중</span>'}</h2>
+        <p>${t.desc}</p>
+        <div class="tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div>
+      </div>
+    </a>`).join("");
+</script>
+</body>
+</html>
