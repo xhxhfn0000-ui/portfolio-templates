@@ -6,3 +6,7 @@ interior/quotation.png
 interior/ChatGPT*.png
 interior/images/hero.png
 .claude/
+
+# 카페 원본 PNG (화면에는 JPG 사용)
+cafe/images/*.png
+!cafe/images/*-cut.png

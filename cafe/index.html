@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumevo</title><style>
+  @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;500&display=swap");
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  /* 영역 이동: 한 화면씩 부드럽게 스크롤 + 영역 시작점에 자석처럼 정렬 */
+  html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { background: #fff; font-family: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+  .page { position: relative; width: 100%; }
+  /* 자석 정렬 지점: sticky 영역 대신 보이지 않는 표식 3개(0, 1화면, 2화면)에 붙임 */
+  .snap { position: absolute; left: 0; width: 1px; height: 100vh; height: 100svh; scroll-snap-align: start; pointer-events: none; }
+  /* 한 화면 = 영역 하나 (100svh: 모바일 주소창 높이 제외).
+     sticky + top:0 → 각 영역이 화면 위에 붙어 있고, 아래에서 올라오는 다음 영역이 그 위를 덮음 */
+  .area { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #888; }
+  /* padding-bottom 36%: 가운데 정렬 기준이 화면 높이의 18%만큼 위로 올라감 (글자 중심 = 위에서 32%) */
+  .area1 { background: #f3ece4 url("images/hero.jpg") center / cover no-repeat; padding-bottom: 36vh; padding-bottom: 36svh; --t: clamp(64px, 10vw, 160px); }
+  .hero-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: var(--t); font-weight: 600; letter-spacing: .08em; color: #000; }
+  /* 소개 문구 + 버튼: 큰 이름 바로 아래 (이름 중심 32% + 글자높이 절반 + 간격) */
+  .hero-sub { position: absolute; left: 0; right: 0; top: calc(32% + var(--t) * .6 + 14px); display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .hero-sub p { font-size: clamp(15px, 1.5vw, 22px); font-weight: 300; letter-spacing: .12em; color: #111; }
+  .cta { padding: 12px 34px; border: 1px solid #111; border-radius: 999px; font-size: 15px; letter-spacing: .1em; color: #111; text-decoration: none; transition: background .3s, color .3s; }
+  .cta:hover { background: #111; color: #fff; }
+  /* 스크롤 안내: 아래 가운데, 가는 선이 위→아래로 흐름 */
+  .scroll-cue { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .3em; color: #111; text-decoration: none; }
+  .scroll-cue i { display: block; width: 1px; height: 38px; background: #111; transform-origin: top; animation: cue 2s ease-in-out infinite; }
+  @keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+  @media (prefers-reduced-motion: reduce) { .scroll-cue i { animation: none; } }
+  .area2 { background: #f6f3ee; flex-direction: column; align-items: stretch; justify-content: flex-start; color: #111; font-size: 16px; overflow: hidden; }
+  .a2-top { flex: 1.35; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; }
+  .a2-text { position: relative; padding: clamp(24px,3.5vw,56px); padding-top: 84px; display: flex; flex-direction: column; justify-content: space-between; }
+  .a2-label { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 15px; letter-spacing: .18em; }
+  .a2-text p { font-family: "Noto Serif KR", serif; max-width: 380px; margin-top: clamp(14px,2vh,26px); font-size: clamp(12px,.95vw,14px); line-height: 1.8; font-weight: 300; color: #333; }
+  .a2-keys { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(14px,2.4vh,28px); list-style: none; }
+  .a2-keys li { padding: 6px 14px; border: 1px solid #111; border-radius: 999px; font-family: "Noto Serif KR", serif; font-size: 12px; }
+  .a2-text h2 { font-family: "Noto Serif KR", serif; font-weight: 400; font-size: clamp(26px,3.2vw,50px); line-height: 1.2; letter-spacing: -.01em; }
+  .a2-photo { background: url("images/about-beans.jpg") center 45% / cover no-repeat; }
+  .a2-marquee { border-block: 1px solid #111; overflow: hidden; white-space: nowrap; padding: 12px 0; font-family: "Noto Serif KR", serif; font-size: 14px; }
+  .a2-marquee #a2m { display: flex; width: max-content; animation: a2m 40s linear infinite; }
+  .a2-marquee span { flex: none; padding: 0 28px; } .a2-marquee span::after { content: "—"; margin-left: 56px; } .a2-marquee em { font-family: "Cormorant Garamond", serif; font-size: 17px; }
+  @keyframes a2m { to { transform: translateX(-50%); } }
+  .a2-cards { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4,1fr); }
+  .a2-card { border-right: 1px solid #111; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 0 0 14px; font-family: "Noto Serif KR", serif; font-size: 14px; letter-spacing: .04em; }
+  .a2-card:last-child { border-right: 0; }
+  .a2-card { min-height: 0; overflow: hidden; }
+  .a2-card img { flex: 1 1 0; height: 0; min-height: 0; width: 100%; object-fit: contain; padding: 22px 36px 0; filter: drop-shadow(0 14px 14px rgba(60,50,40,.16)); margin-bottom: 12px; }
+  .a2-card small { font-family: "Noto Serif KR", serif; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; font-size: 14px; letter-spacing: .04em; color: #555; margin-top: 4px; }
+  @media (prefers-reduced-motion: reduce) { .a2-marquee #a2m { animation: none; } }
+  @media (max-width: 700px) { .a2-top { grid-template-columns: 1fr; } .a2-photo { display: none; } .a2-cards { grid-template-columns: repeat(2,1fr); } .a2-card:nth-child(2) { border-right: 0; } .a2-card:nth-child(-n+2) { border-bottom: 1px solid #111; } }
+  .area3 { background: #f6f3ee; flex-direction: column; align-items: stretch; justify-content: flex-start; color: #111; font-size: 16px; overflow: hidden; padding: 84px 0 clamp(20px,3.5vh,40px); }
+  .a3-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 0 clamp(24px,3.5vw,56px) clamp(14px,2.4vh,26px); }
+  .a3-head span { display: block; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 15px; letter-spacing: .18em; margin-bottom: 10px; }
+  .a3-head h2 { font-family: "Noto Serif KR", serif; font-weight: 400; font-size: clamp(24px,2.8vw,42px); line-height: 1.2; }
+  .a3-ctrl { display: flex; align-items: center; gap: 14px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 18px; letter-spacing: .06em; }
+  .a3-ctrl button { width: 44px; height: 44px; border: 1px solid #111; border-radius: 50%; background: none; color: #111; font-size: 18px; cursor: pointer; transition: background .3s, color .3s; }
+  .a3-ctrl button:hover { background: #111; color: #fff; }
+  .a3-track { flex: 1; min-height: 0; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; padding: 0 clamp(24px,3.5vw,56px); cursor: grab; }
+  .a3-track::-webkit-scrollbar { display: none; }
+  .a3-track.drag { cursor: grabbing; user-select: none; }
+  .a3-track figure { flex: none; height: 100%; border-radius: 18px; overflow: hidden; background: #e8e2d8; }
+  .a3-track img { height: 100%; width: auto; display: block; -webkit-user-drag: none; user-select: none; }
+  .a3-track::after { content: ""; flex: none; width: 1px; }
+  @media (max-width: 700px) { .a3-head h2 { font-size: 22px; } .a3-ctrl button { width: 38px; height: 38px; } }
+  /* 올라오는 박스 느낌: 위쪽 모서리 둥글게 + 위로 번지는 그림자 */
+  .area4 { background: #eef0f0 url("images/season.jpg") 70% center / cover no-repeat; flex-direction: column; align-items: flex-start; justify-content: center; color: #111; font-size: 16px; overflow: hidden; padding: 84px clamp(24px,5vw,88px) 64px; }
+  .a4-label { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 15px; letter-spacing: .18em; }
+  .area4 h2 { margin-top: 16px; font-family: "Noto Serif KR", serif; font-weight: 400; font-size: clamp(32px,4.2vw,68px); line-height: 1.15; letter-spacing: -.01em; }
+  .a4-desc { margin-top: clamp(14px,2.4vh,26px); max-width: 400px; font-family: "Noto Serif KR", serif; font-weight: 300; font-size: clamp(13px,1vw,15px); line-height: 1.8; color: #333; }
+  .a4-meta { margin-top: clamp(14px,2.4vh,24px); display: flex; gap: 12px; align-items: center; font-family: "Noto Serif KR", serif; font-size: 14px; }
+  .a4-meta b { font-weight: 500; padding: 6px 14px; border: 1px solid #111; border-radius: 999px; font-variant-numeric: lining-nums tabular-nums; }
+  .a4-sub { margin-top: clamp(28px,6vh,64px); width: min(460px,100%); padding-top: clamp(16px,3vh,28px); border-top: 1px solid #111; }
+  .a4-sub p { font-family: "Noto Serif KR", serif; font-size: 14px; margin-bottom: 12px; }
+  .a4-sub form { display: flex; border: 1px solid #111; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.7); }
+  .a4-sub input { flex: 1; min-width: 0; border: 0; background: none; padding: 0 20px; height: 48px; font: 14px "Noto Sans KR", sans-serif; outline: none; }
+  .a4-sub button { border: 0; background: #111; color: #fff; padding: 0 26px; font: 500 13px "Noto Sans KR", sans-serif; letter-spacing: .06em; cursor: pointer; transition: opacity .3s; }
+  .a4-sub button:hover { opacity: .75; }
+  .a4-sub small { display: block; margin-top: 10px; min-height: 1.4em; font-size: 12px; color: #444; }
+  @media (max-width: 700px) { .area4 { background-position: 78% center; } .a4-desc { max-width: 100%; } }
+  .site-foot { position: relative; z-index: 1; background: #000; color: #bdbdbd; scroll-snap-align: end; padding: clamp(36px,6vh,64px) clamp(24px,5vw,88px) 28px; font-size: 13px; line-height: 1.9; }
+  .site-foot a { color: inherit; text-decoration: none; transition: color .3s; } .site-foot a:hover { color: #fff; }
+  .sf-top { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: clamp(24px,4vw,64px); padding-bottom: clamp(24px,4vh,40px); border-bottom: 1px solid #333; }
+  .sf-brand b { display: block; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: clamp(34px,4vw,56px); line-height: 1; letter-spacing: .08em; color: #fff; }
+  .sf-brand p { margin-top: 14px; max-width: 260px; font-family: "Noto Serif KR", serif; font-weight: 300; }
+  .site-foot h3 { margin-bottom: 8px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 15px; letter-spacing: .18em; color: #fff; }
+  .site-foot dl { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
+  .site-foot dt { color: #777; }
+  .sf-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 18px; font-size: 12px; color: #777; }
+  .sf-bottom nav { display: flex; gap: 20px; }
+  @media (max-width: 700px) { .sf-top { grid-template-columns: 1fr; } }
+  .area2, .area3, .area4 { border-radius: 32px 32px 0 0; box-shadow: 0 -24px 60px rgba(0, 0, 0, .14); }
+  /* 메뉴 4개(가운데), 메뉴끼리는 틈 없이 붙임. 화면 위 고정, 배경 없이 글자만 */
+  header { --h: 60px; height: var(--h); position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; justify-content: center; }
+  nav ul { display: flex; height: 100%; list-style: none; font-size: 17px; font-weight: 400; text-shadow: 0 0 12px rgba(255, 255, 255, .6); }
+  /* 글자 폭 + 좌우 같은 여백 → 글자 사이 간격이 모두 같고 묶음이 정확히 가운데 */
+  nav a { display: flex; align-items: center; justify-content: center; padding: 0 28px; height: 100%; color: #222; text-decoration: none; }
+  nav a:hover { opacity: .55; }
+  /* 모바일: 메뉴 4개를 화면 너비에 균등 분할 */
+  @media (max-width: 520px) {
+    header { height: auto; }
+    nav, nav ul { width: 100%; }
+    nav li { flex: 1; }
+    nav a { width: 100%; height: var(--h); padding: 0; white-space: nowrap; }
+  }
+  /* 포트폴리오 허브로 돌아가는 링크 */
+  .hub-link { position: absolute; left: 16px; top: 0; height: var(--h); display: flex; align-items: center; font-size: 13px; color: #222; text-decoration: none; text-shadow: 0 0 12px rgba(255, 255, 255, .8); }
+  .hub-link:hover { opacity: .55; }
+  @media (max-width: 700px) { .hub-link span { display: none; } }
+  @media (max-width: 520px) { .hub-link { position: static; flex: none; justify-content: center; width: 40px; font-size: 16px; } header nav { flex: 1; } }
+</style>
+</head>
+<body>
+  <div class="page">
+    <i class="snap" style="top: 0"></i>
+    <i class="snap" style="top: 100vh; top: 100svh"></i>
+    <i class="snap" style="top: 200vh; top: 200svh"></i>
+    <i class="snap" style="top: 300vh; top: 300svh"></i>
+    <header>
+      <a class="hub-link" href="../index.html" aria-label="포트폴리오로 돌아가기">←<span>&nbsp;포트폴리오</span></a>
+      <nav>
+        <ul>
+          <li><a href="#area1">메뉴</a></li>
+          <li><a href="#area2">소개</a></li>
+          <li><a href="#area3">갤러리</a></li>
+          <li><a href="#footer">오시는 길</a></li>
+        </ul>
+      </nav>
+    </header>
+    <section class="area area1" id="area1">
+      <h1 class="hero-title">Lumevo</h1>
+      <div class="hero-sub">
+        <p>창가의 빛 아래, 천천히 한 잔</p>
+        <a class="cta" href="#area2">메뉴 보기</a>
+      </div>
+      <a class="scroll-cue" href="#area2" aria-label="아래로 스크롤">SCROLL<i></i></a>
+    </section>
+    <section class="area area2" id="area2">
+      <div class="a2-top">
+        <div class="a2-text">
+          <span class="a2-label">ABOUT LUMEVO</span>
+          <div>
+            <h2>커피 한 잔보다<br>조금 더 오래 남는<br>시간을 드립니다</h2>
+            <p>창가로 드는 빛과 직접 볶은 원두, 천천히 내린 한 잔. Lumevo는 머무는 시간까지 맛있게 만드는 작은 카페입니다.</p>
+            <ul class="a2-keys"><li>직접 로스팅</li><li>매일 구운 디저트</li><li>창가 좌석 12석</li></ul>
+          </div>
+        </div>
+        <div class="a2-photo" role="img" aria-label="투명 파우치에 담긴 원두"></div>
+      </div>
+      <div class="a2-marquee" aria-hidden="true"><div id="a2m"></div></div>
+      <div class="a2-cards">
+        <div class="a2-card"><img src="images/menu-1-cut.png" alt="에스프레소" loading="lazy">에스프레소<small>4,500원</small></div>
+        <div class="a2-card"><img src="images/menu-2-cut.png" alt="카푸치노" loading="lazy">카푸치노<small>5,800원</small></div>
+        <div class="a2-card"><img src="images/menu-3-cut.png" alt="플랫 화이트" loading="lazy">플랫 화이트<small>6,000원</small></div>
+        <div class="a2-card"><img src="images/menu-4-cut.png" alt="말차 라떼" loading="lazy">말차 라떼<small>6,500원</small></div>
+      </div>
+    </section>
+    <section class="area area3" id="area3">
+      <div class="a3-head">
+        <div><span>GALLERY</span><h2>Lumevo의 하루</h2></div>
+        <div class="a3-ctrl"><b id="a3n">01 / 06</b><button type="button" id="a3p" aria-label="이전">←</button><button type="button" id="a3x" aria-label="다음">→</button></div>
+      </div>
+      <div class="a3-track" id="a3t">
+        <figure><img src="images/gal-seating.jpg" alt="창가 좌석" loading="lazy" draggable="false"></figure>
+        <figure><img src="images/gal-pour.jpg" alt="핸드드립" loading="lazy" draggable="false"></figure>
+        <figure><img src="images/gal-storefront.jpg" alt="카페 입구" loading="lazy" draggable="false"></figure>
+        <figure><img src="images/gal-dessert.jpg" alt="디저트 진열장" loading="lazy" draggable="false"></figure>
+        <figure><img src="images/gal-hands.jpg" alt="따뜻한 컵을 든 손" loading="lazy" draggable="false"></figure>
+        <figure><img src="images/gal-counter.jpg" alt="카운터" loading="lazy" draggable="false"></figure>
+      </div>
+    </section>
+    <section class="area area4" id="area4">
+      <span class="a4-label">SEASON MENU</span>
+      <h2>스노우<br>시나몬 라떼</h2>
+      <p class="a4-desc">부드러운 휘핑크림 위에 시나몬을 솔솔. 겨울 창가에서 천천히 녹여 마시는 Lumevo의 시즌 한정 음료입니다.</p>
+      <div class="a4-meta"><b>6,800원</b><span>12.1 — 2.28 한정</span></div>
+      <div class="a4-sub">
+        <p>새 시즌 메뉴 소식을 가장 먼저 받아보세요.</p>
+        <form id="a4f"><input type="email" required placeholder="이메일 주소" aria-label="이메일 주소"><button type="submit">구독하기</button></form>
+        <small id="a4m" aria-live="polite"></small>
+      </div>
+    </section>
+  </div>
+  <footer class="site-foot" id="footer">
+    <div class="sf-top">
+      <div class="sf-brand"><b>Lumevo</b><p>창가의 빛 아래, 천천히 한 잔.</p></div>
+      <div>
+        <h3>BUSINESS INFO</h3>
+        <dl>
+          <dt>상호</dt><dd>Lumevo (루메보)</dd>
+          <dt>대표자</dt><dd>홍길동</dd>
+          <dt>사업자등록번호</dt><dd>000-00-00000</dd>
+          <dt>통신판매업신고</dt><dd>제0000-서울00-0000호</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>VISIT &amp; CONTACT</h3>
+        <dl>
+          <dt>주소</dt><dd>서울특별시 ○○구 ○○로 00, 1층</dd>
+          <dt>영업시간</dt><dd>매일 10:00 – 21:00 (연중무휴)</dd>
+          <dt>전화</dt><dd>02-0000-0000</dd>
+          <dt>이메일</dt><dd>hello@lumevo.example</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="sf-bottom">
+      <span>© 2026 Lumevo. All rights reserved.</span>
+      <nav><a href="#">개인정보처리방침</a><a href="#">이용약관</a><a href="#">Instagram</a></nav>
+    </div>
+  </footer>
+  <script>
+  // 구독 폼: 서버가 아직 없어 어디로도 전송하지 않고 안내 문구만 보여줌
+  document.getElementById('a4f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('a4m').textContent = '구독해 주셔서 감사합니다. 새 소식이 생기면 알려드릴게요.';
+    this.reset();
+  });
+</script>
+<script>
+  // 갤러리: 버튼 / 드래그 / 스와이프 모두 같은 이징으로 가장 가까운 카드에 부드럽게 정렬
+  (function () {
+    var t = document.getElementById('a3t'), n = document.getElementById('a3n'), f = t.children, N = f.length;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var raf = 0, idle = 0, animating = false;
+    function pos() { var o = f[0].offsetLeft, a = []; for (var k = 0; k < N; k++) a.push(f[k].offsetLeft - o); return a; }
+    function maxX() { return t.scrollWidth - t.clientWidth; }
+    function nearest(x) { var p = pos(), b = 0; for (var k = 0; k < N; k++) if (Math.abs(p[k] - x) < Math.abs(p[b] - x)) b = k; return Math.min(p[b], maxX()); }
+    function animTo(x) {
+      cancelAnimationFrame(raf);
+      x = Math.max(0, Math.min(x, maxX()));
+      if (reduce) { t.scrollLeft = x; return; }
+      var x0 = t.scrollLeft, d = x - x0, t0 = performance.now(), T = Math.min(900, 380 + Math.abs(d) * .35);
+      animating = true;
+      (function tick(now) {
+        var k = Math.min(1, (now - t0) / T), e = 1 - Math.pow(1 - k, 4);   // easeOutQuart
+        t.scrollLeft = x0 + d * e;
+        if (k < 1) raf = requestAnimationFrame(tick); else animating = false;
+      })(t0);
+    }
+    function step(dir) { var p = pos(), cur = 0; for (var k = 0; k < N; k++) if (p[k] <= t.scrollLeft + 10) cur = k; animTo(p[Math.max(0, Math.min(N - 1, cur + dir))]); }
+    document.getElementById('a3p').onclick = function () { step(-1); };
+    document.getElementById('a3x').onclick = function () { step(1); };
+    function upd() {
+      var p = pos(), i = 0;
+      for (var k = 0; k < N; k++) if (p[k] <= t.scrollLeft + 10) i = k;
+      if (t.scrollLeft >= maxX() - 4) i = N - 1;
+      n.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + N).slice(-2);
+    }
+    var dragging = false;
+    t.addEventListener('scroll', function () {
+      upd();
+      if (animating || dragging) return;
+      clearTimeout(idle); idle = setTimeout(function () { animTo(nearest(t.scrollLeft)); }, 140);   // 스와이프/관성이 멈추면 정렬
+    }, { passive: true });
+    t.addEventListener('wheel', function () { cancelAnimationFrame(raf); animating = false; }, { passive: true });
+    var sx, sl, lx, lt, v = 0;
+    t.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; cancelAnimationFrame(raf); animating = false; dragging = true; sx = lx = e.clientX; sl = t.scrollLeft; lt = performance.now(); v = 0; t.classList.add('drag'); });
+    window.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var now = performance.now(); v = (lx - e.clientX) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+      t.scrollLeft = sl - (e.clientX - sx);
+    });
+    window.addEventListener('pointerup', function () {
+      if (!dragging) return; dragging = false; t.classList.remove('drag');
+      animTo(nearest(t.scrollLeft + v * 260));   // 놓을 때의 속도만큼 더 나아가서 정렬
+    });
+    upd(); window.addEventListener('load', upd);
+  })();
+</script>
+<script>
+  // 띠 문구: 한 묶음이 화면보다 길어질 때까지 반복하고 똑같이 한 번 더 복제 → 끊김 없이 이어짐
+  (function () {
+    var m = document.getElementById('a2m'), cur = '';
+    var items = ['With <em>Soft</em> Light', 'Slow <em>Coffee</em> Hours', 'Freshly <em>Roasted</em> Beans', 'Made by <em>Hand</em>', 'Window Seat <em>Mornings</em>', 'Sweet <em>Little</em> Moments'];
+    function build() {
+      var one = items.map(function (t) { return '<span>' + t + '</span>'; }).join('');
+      var g = one;
+      m.innerHTML = g;
+      while (m.scrollWidth < window.innerWidth + 50) { g += one; m.innerHTML = g; }
+      m.innerHTML = g + g;
+    }
+    build();
+    window.addEventListener('resize', function () { if (cur !== innerWidth) { cur = innerWidth; build(); } });
+  })();
+</script>
+<script>
+    // 영역이 sticky라 항상 "이미 화면 위에 있는" 상태 → #앵커 이동이 안 먹힘. 영역 번호 × 화면 높이로 직접 스크롤
+    const areas = [...document.querySelectorAll('.area')];
+    const goTo = (id, behavior) => {
+      const i = areas.findIndex(a => a.id === id);
+      if (i >= 0) window.scrollTo({ top: i * areas[0].offsetHeight, behavior });
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.querySelectorAll('a[href^="#area"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      goTo(a.hash.slice(1), reduce ? 'instant' : 'smooth');
+    }));
+    document.querySelectorAll('a[href="#footer"]').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: reduce ? 'instant' : 'smooth' });
+    }));
+    if (location.hash) goTo(location.hash.slice(1), 'instant');
+  </script>
+</body>
+</html>
