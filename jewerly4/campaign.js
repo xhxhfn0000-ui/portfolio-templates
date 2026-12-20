@@ -164,7 +164,10 @@ let lastScroll = 0
 let tracking = false
 let collectionReady = reducedMotion.matches
 const galleryHold = .68
-const studyLength = 2.8
+const rotateLength = 2.8   // 360° 회전 구간(화면 수)
+const explodeLength = 1.6  // 회전 뒤 반지가 부품으로 나뉘었다 합쳐지는 구간(화면 수). style.css의 .journey 높이도 같이 늘렸다.
+const studyLength = rotateLength+explodeLength
+const rotateEnd = .67      // showRingStudy 값에서 회전이 끝나는 지점
 // 컬렉션 다음 맞춤 제작 영역의 진행도(0~1). 카드에 커서를 올려 3D가 보일 때만 이어진다(bespoke-areas.js).
 let areaProgress = 0
 const desktopStudy = matchMedia('(prefers-reduced-motion: no-preference)')
@@ -186,7 +189,11 @@ function followScroll() {
   if (desktopStudy.matches) {
     const studyProgress = (galleryDistance-height*galleryHold-length)/(height*studyLength)
     areaProgress = bespokeAreas ? bespokeAreas.update(Math.max(0,(studyProgress-1)*studyLength)) : 0
-    showRingStudy(Math.min(1,studyProgress))
+    // 스크롤 진행도 → 장면 값. 회전(0~.67)은 원래 속도 그대로, 끝나면 그 자리에서 분해 구간(값 고정), 이어서 컬렉션으로 내려앉는다.
+    const r = Math.min(1,studyProgress)
+    const a = rotateLength*rotateEnd/studyLength, b = a+explodeLength/studyLength
+    const value = r<a ? r/a*rotateEnd : r<b ? rotateEnd : rotateEnd+(r-b)/(1-b)*(1-rotateEnd)
+    showRingStudy(r<0 ? r : value, r<a ? 0 : r<b ? (r-a)/(b-a) : 1)
     if (studying) return
   }
   if (fraction===lastScroll) return
@@ -550,7 +557,7 @@ function placeCollection() {
   }
 }
 
-function showRingStudy(value) {
+function showRingStudy(value, explodePhase=0) {
   ringStudyProgress = value
   const wasStudying = studying
   studying = value >= 0
@@ -601,8 +608,11 @@ function showRingStudy(value) {
   time=0
   hero.inert=true
   header.inert=value<.97
-  const azimuth = ringAzimuth*(1-fade(value,.67,.8))
-  render({turn,upright:centered,azimuth})
+  // 분해 구간: 0~.12 정지 → .12~.42 벌어짐 → .42~.72 설명 → .72~.95 다시 합쳐짐
+  const spread = fade(explodePhase,.12,.42)*(1-fade(explodePhase,.72,.95))
+  const azimuth = ringAzimuth*(1-fade(value,.67,.8))*(1-fade(explodePhase,0,.12))
+  render({turn,upright:centered,azimuth,explode:spread*spread*(3-2*spread)})
+  ringStory.style.setProperty('--parts-opacity',fade(explodePhase,.3,.5)*(1-fade(explodePhase,.6,.74)))
   stage.style.opacity=1-fade(areaProgress,0,.15)
   stage.style.transformOrigin='50% 50%'
   stage.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')'
@@ -612,7 +622,7 @@ function showRingStudy(value) {
   for (const el of overlay) el.style.opacity=introFade
   header.style.opacity=Math.max(introFade,collectionEntry)
 
-  const panelOpacity = fade(value,.055,.16)*(1-fade(value,.64,.75))
+  const panelOpacity = fade(value,.055,.16)*(1-fade(value,.64,.75))*(1-fade(explodePhase,0,.1))
   const front = Math.max(1-fade(degrees,38,65),fade(degrees,310,339))
   const side = Math.max(
     fade(degrees,47,71)*(1-fade(degrees,114,141)),
@@ -621,6 +631,7 @@ function showRingStudy(value) {
   const back = fade(degrees,125,153)*(1-fade(degrees,204,233))
   const notesOpacity = [front,side,back].map(amount=>amount*panelOpacity)
   ringStory.style.setProperty('--panel-opacity',panelOpacity)
+  ringStory.style.setProperty('--word-opacity',fade(value,.055,.16)*(1-fade(value,.64,.75)))
   ringStory.style.setProperty('--footer-opacity',panelOpacity*(1-fade(value,.55,.64)))
   ringAngle.textContent = Math.round(degrees)+'°'
   ringNotes.forEach((el,i)=>{

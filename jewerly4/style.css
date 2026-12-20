@@ -308,8 +308,8 @@ html { color:#462816 }
 /* Ring detail and collection share the same desktop scroll scene. */
 .ring-story { display:none }
 @media (prefers-reduced-motion:no-preference) {
-  .journey { height:885svh }
-  #collection-stop { position:absolute; top:785svh }
+  .journey { height:1045svh }
+  #collection-stop { position:absolute; top:945svh }
 
   .ring-story:not([hidden]) {
     display:block; position:absolute; z-index:3; inset:0; border:0; padding:0; pointer-events:none;
@@ -317,7 +317,7 @@ html { color:#462816 }
   .ring-story-word {
     position:absolute; top:46%; left:50%; transform:translate(-50%,-50%);
     color:#fffdf3; font:400 clamp(144px,24vw,440px)/.78 "Aurelle Serif",Georgia,serif;
-    letter-spacing:-.05em; white-space:nowrap; opacity:var(--panel-opacity,0);
+    letter-spacing:-.05em; white-space:nowrap; opacity:var(--word-opacity,var(--panel-opacity,0));
   }
   .ring-story-heading {
     position:absolute; top:9.5%; left:0; right:0; text-align:center;
@@ -330,6 +330,13 @@ html { color:#462816 }
   .ring-story-heading p,.ring-story-footer {
     color:#6d533a; font-size:13px; letter-spacing:.09em; margin:0
   }
+  .ring-parts { position:absolute; inset:0; margin:0; padding:0; list-style:none; opacity:var(--parts-opacity,0) }
+  .ring-part { position:absolute; left:68%; width:clamp(140px,17vw,260px); border-top:1px solid #a4825f91; padding-top:12px; color:#6d533a }
+  .ring-part b { display:block; color:#462816; font:500 clamp(24px,2.5vw,42px)/1 "Aurelle Serif",Georgia,serif; letter-spacing:-.03em; margin-bottom:6px }
+  .ring-part span { font-size:clamp(12px,.98vw,15px); line-height:1.65 }
+  .ring-part[data-part="stone"] { top:19% }
+  .ring-part[data-part="halo"] { top:33% }
+  .ring-part[data-part="band"] { top:54% }
   .ring-notes { position:absolute; inset:0; margin:0 }
   .ring-note {
     position:absolute; top:58%; left:9%; width:clamp(130px,17vw,245px);
@@ -431,8 +438,8 @@ html { color:#462816 }
 /* 카드에 커서를 올려 3D가 보일 때만 스크롤할 자리(2.6화면)를 붙인다. */
 @media (prefers-reduced-motion:no-preference) and (min-width:720px) and (min-aspect-ratio:1/1) {
   .journey { overflow-anchor:none }
-  .journey.has-room { height:1145svh }
-  .journey.has-story { height:1465svh }
+  .journey.has-room { height:1305svh }
+  .journey.has-story { height:1625svh }
 }
 .bespoke-area { position:absolute; inset:0; z-index:9; margin:0; padding:0; border:0; color:#462816; pointer-events:none }
 .bespoke-area::before { content:''; position:absolute; inset:0; background:#f2eadf; opacity:var(--wash,0) }

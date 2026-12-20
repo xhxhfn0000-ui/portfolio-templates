@@ -5,13 +5,14 @@ function makeJewel(canvas, portrait=false) {
   if (!gl) return null
   const vertex = `
     attribute vec3 position, normal, local;
+    uniform vec3 lift;
     attribute float material;
     uniform mat3 pose;
     uniform vec2 scale, offset;
     varying vec3 N,P,L;
     varying float M;
     void main() {
-      P = pose * position;
+      P = pose * (position + lift);
       N = pose * normal;
       L = local;
       M = material;
@@ -140,7 +141,7 @@ function makeJewel(canvas, portrait=false) {
   if (!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program))
   gl.useProgram(program)
   const uniform = name => gl.getUniformLocation(program,name)
-  const uniforms = Object.fromEntries(['pose','scale','offset','gemPose','time','eye','stoneTint','metalLight','metalDark','metalEdge'].map(k=>[k,uniform(k)]))
+  const uniforms = Object.fromEntries(['pose','scale','offset','gemPose','time','eye','stoneTint','metalLight','metalDark','metalEdge','lift'].map(k=>[k,uniform(k)]))
   const vertices = new Float32Array(65535*10), indices = new Uint16Array(420000)
   const vbo = gl.createBuffer(), ibo = gl.createBuffer()
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo)
@@ -231,6 +232,8 @@ function makeJewel(canvas, portrait=false) {
     }
   }
   let localGem, pose, size, centerY
+  // 인덱스 구간 표시: [0,band)=밴드, [band,rim)=받침, [rim,stone)=원석, [stone,setting)=헤일로·발, [setting,ni)=고리. 분해 연출에서 구간별로 따로 그린다.
+  const marks={band:0,rim:0,stone:0,setting:0}
   // Bespoke style knobs: rope=0 turns the twisted bangle into a smooth band, pave=1 sets diamonds around it.
   let rope=1, pave=0, pearl=0
   function build(weights,twist,wear,track,fit) {
@@ -345,6 +348,7 @@ function makeJewel(canvas, portrait=false) {
         }
       }
     }
+    marks.band=ni
     // Basket, diamond halo, and four claws stay attached to the same oval.
     const at=(x,y,z)=>add(add(add(stone,gx,x*jewel),gy,y*jewel),gz,z*jewel)
     const rim=(distance,z,w,d,light=1)=>bezel(at(0,0,z),localGem,
@@ -353,8 +357,10 @@ function makeJewel(canvas, portrait=false) {
     rim(1.31,-.14,.085,.15)
     rim(1.02,.015,.055,.08)
     rim(1.363,-.025,.038,.054)
+    marks.rim=ni
     if (pearl) bead(stone,jewel*1.02,4,14)
     else cut(stone,localGem,jewel,true)
+    marks.stone=ni
     for(let i=0;i<26;i++){
       const a=i*TAU/26, x=cos(a),y=sin(a)
       const center=at(1.201*x,1.441*y,.03)
@@ -368,6 +374,7 @@ function makeJewel(canvas, portrait=false) {
       tube(5,12,u=>[add(head,gz,-.26*u*jewel),gx,gy,.068*jewel])
       bead(head,.069*jewel)
     }
+    marks.setting=ni
     const bail=hoop+chain
     if(bail>.001){
       const h=(drop-1.48*jewel)*.5
@@ -383,6 +390,7 @@ function makeJewel(canvas, portrait=false) {
     gl.bufferSubData(gl.ELEMENT_ARRAY_BUFFER,0,indices.subarray(0,ni))
   }
 
+  const jewel_gap=.82
   let lastShape=''
   return function render(weights,time,position,tiltX=0,tiltY=0,wear=portrait?1:0,track=null,detailView=null,custom=null) {
     const fit=custom?.fit ?? 1
@@ -407,11 +415,13 @@ function makeJewel(canvas, portrait=false) {
       const lean = mix(0,.94-PI/2,upright)
       const squareUp = compose(rotX(lean),compose(rotZ(roll),rotY(-.36*(1-upright))))
       view = compose(rotY(detailView.azimuth ?? 0),compose(rotX(detailView.turn*TAU),squareUp))
+      // 분해할 때는 위에서 내려다보듯 기울여 원석·헤일로의 윗면이 보이게 한다.
+      if (detailView.explode) view = compose(rotX(detailView.tilt ?? .8*detailView.explode),view)
     }
     const [b,r,h,c]=weights
     // A longer chain needs more room in frame. Hoops and rings keep the frame so their size change stays visible.
     const height=2.7+3.55*b*r+.18*h+.46*c*b-.56*h*r+max(0,fit-1)*2.6*c
-    const scale=portrait && track?2*track.unit/202.5:portrait?140/506.25:min(2*ratio/size,2/height)
+    const scale=(portrait && track?2*track.unit/202.5:portrait?140/506.25:min(2*ratio/size,2/height))/(1+.4*(detailView?.explode ?? 0))
     gl.viewport(0,0,canvas.width,canvas.height)
     gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT)
     gl.uniformMatrix3fv(uniforms.pose,false,view.flat())
@@ -423,9 +433,28 @@ function makeJewel(canvas, portrait=false) {
     gl.uniform3fv(uniforms.metalLight,custom?.metal?.[1] ?? [1,.76,.35])
     gl.uniform3fv(uniforms.metalEdge,custom?.metal?.[2] ?? [.99,.87,.61])
     gl.uniform2f(uniforms.scale,scale/ratio,scale)
-    gl.uniform2f(uniforms.offset,0,centerY+.11+.022*sin(time*1.35))
+    gl.uniform2f(uniforms.offset,0,centerY+.11+.022*sin(time*1.35)-.2*(detailView?.explode ?? 0))
     if(portrait && track)gl.uniform2f(uniforms.offset,track.x/180-1,1-2*(track.y-.59*track.unit)/202.5)
     else if(portrait)gl.uniform2f(uniforms.offset,438/450-1,1-2*339/506.25)
-    gl.drawElements(gl.TRIANGLES,ni,gl.UNSIGNED_SHORT,0)
+    const apart=detailView?.explode ?? 0
+    if (apart>0.001) {
+      // 분해: 밴드는 그대로, 받침·헤일로는 한 칸, 원석은 두 칸 위로(원석 면의 수직 방향).
+      // 화면의 위쪽(세계 Y)을 모델 좌표로 되돌린 방향. 어떤 각도에서 봐도 부품이 화면 위로 벌어진다.
+      const up=[view[0][1],view[1][1],view[2][1]]
+      const step=jewel_gap
+      const draw=(from,to,k)=>{
+        gl.uniform3f(uniforms.lift,up[0]*step*k*apart,up[1]*step*k*apart,up[2]*step*k*apart)
+        gl.drawElements(gl.TRIANGLES,to-from,gl.UNSIGNED_SHORT,from*2)
+      }
+      draw(0,marks.band,0)
+      draw(marks.setting,ni,0)
+      draw(marks.band,marks.rim,1)
+      draw(marks.stone,marks.setting,1)
+      draw(marks.rim,marks.stone,2)
+      gl.uniform3f(uniforms.lift,0,0,0)
+    } else {
+      gl.uniform3f(uniforms.lift,0,0,0)
+      gl.drawElements(gl.TRIANGLES,ni,gl.UNSIGNED_SHORT,0)
+    }
   }
 }
