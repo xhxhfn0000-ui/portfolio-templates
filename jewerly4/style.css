@@ -555,3 +555,22 @@ html { color:#462816 }
 .story-copy li { display:flex; justify-content:space-between; gap:16px; padding-bottom:8px; border-bottom:1px solid #d8cab6 }
 .story-copy li b { font:500 17px "Aurelle Serif",Georgia,serif; color:#2b1a0f }
 .story-copy a { display:inline-block; margin-top:22px; font-size:13px; letter-spacing:.08em; color:#25334a; border-bottom:1px solid currentColor; pointer-events:auto }
+
+/* 원석 고르기(시안 2): 동그란 버튼으로 첫 장면의 원석을 바꾼다 */
+.story-frame .gem-alt { opacity:0; transition:opacity .7s ease }
+.story-frame .gem-alt.on { opacity:var(--alt,1) }
+.gem-pick { display:flex; gap:14px; margin-top:26px; pointer-events:auto }
+.gem-pick button { width:38px; height:38px; padding:4px; border-radius:50%; border:1.5px solid transparent; background:none; cursor:pointer; transition:border-color .3s, transform .3s }
+.gem-pick button::before { content:''; display:block; width:100%; height:100%; border-radius:50%; background:var(--c); box-shadow:inset 0 0 0 1px #0002 }
+.gem-pick button[aria-pressed="true"] { border-color:#2b1a0f; transform:scale(1.1) }
+.gem-pick button:focus-visible { outline:2px solid #25334a; outline-offset:3px }
+.gem-name { display:block; margin-top:14px; font-style:normal; font-size:13px; color:#6d533a }
+.gem-name b { font:500 17px "Aurelle Serif",Georgia,serif; color:#2b1a0f; margin-right:6px }
+.story-copy[inert] { pointer-events:none }
+
+/* 선물 장면 진행 표시: 담기 → 닫기 → 묶기 */
+.gift-steps { position:absolute; left:50%; bottom:7%; transform:translateX(-50%); display:flex; gap:44px; margin:0; padding:0 0 12px; list-style:none; opacity:0; font-size:12px; letter-spacing:.22em; color:#a4825f }
+.gift-steps li { transition:color .4s }
+.gift-steps li.on { color:#2b1a0f }
+.gift-steps i { position:absolute; left:0; bottom:0; height:1px; width:calc(var(--gp,0) * 100%); background:#2b1a0f }
+.gift-steps::before { content:''; position:absolute; left:0; right:0; bottom:0; height:1px; background:#d8cab6 }

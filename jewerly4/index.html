@@ -14,14 +14,14 @@
       }, {once:true})
     }
   </script>
-  <script src="necklace-track.js?v=20261231" defer></script>
-  <script src="jewel.js?v=20261231" defer></script>
-  <link rel="stylesheet" href="style.css?v=20261231">
-  <script src="shop.js?v=20261231" defer></script>
-  <script src="collection-preview.js?v=20261231" defer></script>
-  <script src="bespoke-areas.js?v=20261231" defer></script>
-  <script src="story-scenes.js?v=20261231" defer></script>
-  <script src="campaign.js?v=20261231" defer></script>
+  <script src="necklace-track.js?v=20270106" defer></script>
+  <script src="jewel.js?v=20270106" defer></script>
+  <link rel="stylesheet" href="style.css?v=20270106">
+  <script src="shop.js?v=20270106" defer></script>
+  <script src="collection-preview.js?v=20270106" defer></script>
+  <script src="bespoke-areas.js?v=20270106" defer></script>
+  <script src="story-scenes.js?v=20270106" defer></script>
+  <script src="campaign.js?v=20270106" defer></script>
 </head>
 <body>
   <main>
@@ -305,17 +305,28 @@
     <div class="bespoke-flyer" hidden aria-hidden="true"><canvas></canvas></div>
     <section class="story-scenes" aria-label="원석에서 선물까지" hidden>
       <div class="story-stage">
-        <div class="story-frame" data-scene="0"><img src="images/scenes/1-gemstone-sapphire.png" alt="공중에 뜬 오벌 블루 사파이어"></div>
+        <div class="story-frame" data-scene="0"><img src="images/scenes/1-gemstone-sapphire.png" alt="공중에 뜬 오벌 블루 사파이어">
+          <img class="gem-alt" data-stone="1" src="images/scenes/1-gemstone-emerald.png" alt="공중에 뜬 오벌 에메랄드">
+          <img class="gem-alt" data-stone="2" src="images/scenes/1-gemstone-ruby.png" alt="공중에 뜬 오벌 루비">
+          <img class="gem-alt" data-stone="3" src="images/scenes/1-gemstone-diamond.png" alt="공중에 뜬 오벌 다이아몬드"></div>
         <div class="story-frame" data-scene="1"><img src="images/scenes/2-gemstone-four.png" alt="받침대 위의 사파이어, 에메랄드, 루비, 다이아몬드"></div>
         <div class="story-frame" data-scene="2"><img src="images/scenes/3-engraving.png" alt="A&amp;E가 새겨진 금 펜던트 뒷면">
           <div class="engrave-cover" aria-hidden="true"><img src="images/scenes/3-engraving.png" alt=""></div>
           <i class="engrave-spark" aria-hidden="true"></i>
         </div>
-        <div class="story-frame" data-scene="3"><img src="images/scenes/4-gift-open.png" alt="네이비 벨벳 상자에 담긴 사파이어 목걸이"></div>
-        <div class="story-frame" data-scene="4"><img src="images/scenes/5-gift-closed.png" alt="리본으로 묶은 상자와 메시지 카드"></div>
+        <div class="story-frame" data-scene="3"><img class="gift-img" src="images/scenes/gift-0.png" alt="네이비 벨벳 상자에 담긴 사파이어 목걸이"><img class="gift-img" src="images/scenes/gift-1.png" alt=""><img class="gift-img" src="images/scenes/gift-2.png" alt=""><img class="gift-img" src="images/scenes/gift-3.png" alt=""><img class="gift-img" src="images/scenes/gift-4.png" alt=""><img class="gift-img" src="images/scenes/gift-5.png" alt=""><img class="gift-img" src="images/scenes/gift-6.png" alt=""></div>
+        <div class="story-frame" data-scene="4" aria-hidden="true"></div>
         <div class="story-frame" data-scene="5"><img src="images/scenes/6-delivery.png" alt="AURÉLLE 쇼핑백에 담긴 선물 상자"></div>
       </div>
-      <div class="story-copy" data-scene="0"><p>01 · Gemstone</p><h2>하나의 원석에서 시작해요</h2><span>AURÉLLE의 주얼리는 직접 고른 원석 하나에서 시작해요. 색과 투명도, 컷을 하나씩 확인해서 골라요.</span></div>
+      <ol class="gift-steps" aria-hidden="true"><li>담기</li><li>닫기</li><li>묶기</li><i></i></ol>
+      <div class="story-copy" data-scene="0"><p>01 · Gemstone</p><h2>하나의 원석에서 시작해요</h2><span>AURÉLLE의 주얼리는 직접 고른 원석 하나에서 시작해요. 색과 투명도, 컷을 하나씩 확인해서 골라요.</span>
+        <div class="gem-pick" role="group" aria-label="원석 선택">
+          <button type="button" aria-label="Sapphire" aria-pressed="true" style="--c:#1f3fb0"></button>
+          <button type="button" aria-label="Emerald" aria-pressed="false" style="--c:#1d7a4a"></button>
+          <button type="button" aria-label="Ruby" aria-pressed="false" style="--c:#b3182b"></button>
+          <button type="button" aria-label="Diamond" aria-pressed="false" style="--c:#e4ebf0"></button>
+        </div>
+        <em class="gem-name"><b>Midnight Sapphire</b> 스리랑카</em></div>
       <div class="story-copy" data-scene="1"><p>01 · Gemstone</p><h2>네 가지 원석</h2><ul><li><b>Sapphire</b>스리랑카</li><li><b>Emerald</b>콜롬비아</li><li><b>Ruby</b>미얀마</li><li><b>Diamond</b>GIA 감정서</li></ul></div>
       <div class="story-copy" data-scene="2"><p>02 · Engraving</p><h2>마음을 새겨요</h2><span>펜던트 뒷면과 뱅글 안쪽에 이니셜이나 짧은 문구를 최대 15자까지 손으로 새겨 드려요.</span></div>
       <div class="story-copy" data-scene="3"><p>03 · Gifting</p><h2>선물이 되는 순간</h2><span>모든 주얼리는 네이비 벨벳을 깐 크림색 가죽 상자에 담겨요.</span></div>
