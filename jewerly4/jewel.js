@@ -443,7 +443,9 @@ function makeJewel(canvas, portrait=false) {
       const up=[view[0][1],view[1][1],view[2][1]]
       const step=jewel_gap
       const draw=(from,to,k)=>{
-        gl.uniform3f(uniforms.lift,up[0]*step*k*apart,up[1]*step*k*apart,up[2]*step*k*apart)
+        // 떠 있는 느낌: 부품마다 위상이 다르게 아주 조금 오르내린다.
+        const h=(k+(k?.045*sin(time*1.25+k*2.1):0))*step*apart
+        gl.uniform3f(uniforms.lift,up[0]*h,up[1]*h,up[2]*h)
         gl.drawElements(gl.TRIANGLES,to-from,gl.UNSIGNED_SHORT,from*2)
       }
       draw(0,marks.band,0)

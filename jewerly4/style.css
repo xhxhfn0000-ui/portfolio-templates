@@ -334,9 +334,16 @@ html { color:#462816 }
   .ring-part { position:absolute; left:68%; width:clamp(140px,17vw,260px); border-top:1px solid #a4825f91; padding-top:12px; color:#6d533a }
   .ring-part b { display:block; color:#462816; font:500 clamp(24px,2.5vw,42px)/1 "Aurelle Serif",Georgia,serif; letter-spacing:-.03em; margin-bottom:6px }
   .ring-part span { font-size:clamp(12px,.98vw,15px); line-height:1.65 }
-  .ring-part[data-part="stone"] { top:19% }
-  .ring-part[data-part="halo"] { top:33% }
-  .ring-part[data-part="band"] { top:54% }
+  .ring-part::before { content:''; position:absolute; top:-1px; right:100%; height:1px; background:#a4825fb0 }
+  .ring-part::after { content:''; position:absolute; top:-3px; width:5px; height:5px; border-radius:50%; background:#a4825f }
+  .ring-part[data-part="stone"]::before { width:6.5vw } .ring-part[data-part="stone"]::after { left:calc(-6.5vw - 3px) }
+  .ring-part[data-part="halo"]::before { width:8vw } .ring-part[data-part="halo"]::after { left:calc(-8vw - 3px) }
+  .ring-part[data-part="band"]::before { width:4vw } .ring-part[data-part="band"]::after { left:calc(-4vw - 3px) }
+  .ring-part i { display:block; font:normal 11px/1 "Aurelle Serif",Georgia,serif; letter-spacing:.2em; color:#a4825f; margin-bottom:8px }
+  .ring-axis { position:absolute; left:50%; top:24%; height:44%; border-left:1px dashed #a4825f66; opacity:.7 }
+  .ring-part[data-part="stone"] { top:17.5% }
+  .ring-part[data-part="halo"] { top:32.5% }
+  .ring-part[data-part="band"] { top:58% }
   .ring-notes { position:absolute; inset:0; margin:0 }
   .ring-note {
     position:absolute; top:58%; left:9%; width:clamp(130px,17vw,245px);
