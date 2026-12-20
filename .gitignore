@@ -10,3 +10,6 @@ interior/images/hero.png
 # 카페 원본 PNG (화면에는 JPG 사용)
 cafe/images/*.png
 !cafe/images/*-cut.png
+
+# 임시 저장 파일
+*.sb-*
