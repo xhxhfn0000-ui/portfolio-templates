@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AURÉLLE — Fine Jewelry</title>
+  <script>
+    // A reload should replay the opening, even after scrolling into the 3D scene.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      history.scrollRestoration = 'manual'
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search)
+      window.addEventListener('pageshow', () => {
+        window.scrollTo({top:0, behavior:'instant'})
+      }, {once:true})
+    }
+  </script>
+  <script src="necklace-track.js?v=20270106" defer></script>
+  <script src="jewel.js?v=20270106" defer></script>
+  <link rel="stylesheet" href="style.css?v=20270106">
+  <script src="shop.js?v=20270106" defer></script>
+  <script src="collection-preview.js?v=20270106" defer></script>
+  <script src="bespoke-areas.js?v=20270106" defer></script>
+  <script src="story-scenes.js?v=20270106" defer></script>
+  <script src="campaign.js?v=20270106" defer></script>
+</head>
+<body>
+  <main>
+  <div class="journey">
+  <div id="model"></div>
+  <div id="emerald"></div>
+  <div id="collection-stop" aria-hidden="true"></div>
+  <div class="pinned">
+  <div class="film" aria-label="AURÉLLE campaign">
+    <video muted playsinline loop preload="metadata" poster="campaign/sapphire-poster.jpg" src="campaign/sapphire.mp4" aria-hidden="true"></video>
+    <div class="film-nav">
+      <button onclick="menu()" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M1 8h22M1 16h22"/></svg>Menu</button>
+      <button onclick="bag()" aria-label="Shopping bag">Bag <svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM9 10V5a3 3 0 0 1 6 0v5"/></svg></button>
+    </div>
+    <div class="film-caption">
+      <div class="signature" aria-label="AURÉLLE">AURÉLLE</div>
+      <div class="film-row">
+        <a href="#emerald">컬렉션 보기 <svg viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></svg></a>
+        <button class="film-control" aria-label="Play film">
+          <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15"/><path class="stop" d="M13 11v10m6-10v10"/><path class="start" d="M13 10l9 6-9 6z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav aria-label="Main">
+      <button aria-label="Menu" onclick="menu()"><svg viewBox="0 0 24 24"><path d="M1 6h22M1 12h22M1 18h22"/></svg></button>
+      <a href="#collection">Collection</a>
+      <button data-piece="0">Necklaces</button>
+      <button data-piece="1">Rings</button>
+      <button data-piece="2">Earrings</button>
+      <button data-piece="3">Bracelets</button>
+    </nav>
+    <a class="logo" href="#">AURÉLLE</a>
+    <aside>
+      <button id="search" aria-label="Search" onclick="findPieces()">
+        <svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg><span>Search</span>
+      </button>
+      <button aria-label="Wishlist" onclick="favorites()">
+        <svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 4 7 0 12 7 17 0 27 4 21 12Z"/></svg>
+      </button>
+      <button aria-label="Shopping bag" onclick="bag()">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3ZM9 10V5a3 3 0 0 1 6 0v5"/></svg><span id="count"></span>
+      </button>
+    </aside>
+  </header>
+    <div class="hero" role="region" aria-label="Midnight Sapphire · One jewel, four forms">
+      <div class="shadow"></div>
+      <button class="stage" aria-label="Change jewelry shape" aria-describedby="hint">
+        <canvas aria-hidden="true"></canvas>
+      </button>
+      <span id="hint" class="sr">Click, drag or use the arrow keys to transform the sapphire.</span>
+      <div class="forms" role="group" aria-label="Transform the jewel">
+        <button data-piece="3">Bracelet</button>
+        <button data-piece="2">Earring</button>
+        <button data-piece="1">Ring</button>
+        <button data-piece="0">Necklace</button>
+      </div>
+      <div class="intro">
+        <div class="eyebrow"><span id="number">01</span> / 04 <i></i> 하나의 원석, 네 가지 형태</div>
+        <h1>Midnight Sapphire<br><em>Necklace</em></h1>
+        <button class="explore" aria-label="Explore bracelets" onclick="detail(Number(this.dataset.id))">
+        <span>Shop bracelets</span><svg viewBox="0 0 20 20"><path d="M3 17 17 3M4 3h13v13"/></svg>
+      </button>
+      </div>
+      <a class="scroll" href="#collection"><svg viewBox="0 0 24 24"><path d="M12 2v19M4 13l8 8 8-8"/></svg>Explore collection</a>
+      <button class="playback" aria-label="Pause transformation">
+        <svg viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="18" opacity=".42"/>
+          <circle class="timer" cx="20" cy="20" r="18" pathLength="1" transform="rotate(-90 20 20)"/>
+          <path class="pause" d="M17 14v12m6-12v12" stroke-width="2.3"/>
+          <path class="play" d="M16 13l11 7-11 7z" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
+      <span class="sr" aria-live="polite"></span>
+    </div>
+    <section class="ring-story" aria-label="사파이어 반지 디테일" hidden>
+      <span class="ring-story-word" aria-hidden="true">AURÉLLE</span>
+      <div class="ring-story-heading">
+        <h2>Midnight Sapphire</h2>
+        <p>오벌 사파이어 링</p>
+      </div>
+      <ul class="ring-parts" aria-hidden="true">
+        <li class="ring-axis"></li>
+        <li class="ring-part" data-part="stone"><i>01</i><b>원석</b><span>오벌 컷 사파이어. 빛을 가장 오래 붙잡는 중심이에요</span></li>
+        <li class="ring-part" data-part="halo"><i>02</i><b>헤일로</b><span>작은 다이아몬드 26알이 원석을 둘러요</span></li>
+        <li class="ring-part" data-part="band"><i>03</i><b>밴드</b><span>손가락에 닿는 골드 밴드예요</span></li>
+      </ul>
+      <dl class="ring-notes">
+        <div class="ring-note">
+          <dt>내경</dt>
+          <dd><strong>17.2 <small>mm</small></strong><span>밴드 안쪽의 지름</span></dd>
+        </div>
+        <div class="ring-note">
+          <dt>밴드 두께</dt>
+          <dd><strong>1.7 <small>mm</small></strong><span>측면에서 본 골드 밴드의 두께</span></dd>
+        </div>
+        <div class="ring-note">
+          <dt>전체 높이</dt>
+          <dd><strong>24.8 <small>mm</small></strong><span>밴드 아래부터 원석 꼭대기까지</span></dd>
+        </div>
+      </dl>
+      <div class="ring-story-footer">
+        <span>예시 치수</span><span id="ring-rotate-hint" hidden>← 좌우로 드래그 →</span><span class="ring-angle" aria-hidden="true">0°</span>
+      </div>
+    </section>
+    <button class="ring-rotate" type="button" aria-label="반지 좌우 회전" aria-describedby="ring-rotate-hint" hidden></button>
+    <section class="bespoke-area" data-product="0" aria-labelledby="bespoke-title-0" hidden>
+      <div class="bespoke-scene">
+        <div class="bespoke-photo" role="img" aria-label="사파이어 목걸이를 건 목 모형"></div>
+        <div class="bespoke-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="bespoke-caption" aria-live="polite"></p>
+      </div>
+      <div class="bespoke-panel">
+        <a class="bespoke-back" href="#collection">← 컬렉션</a>
+        <p class="bespoke-eyebrow">Bespoke</p>
+        <h2 class="bespoke-title" id="bespoke-title-0">Midnight Sapphire Pendant</h2>
+        <form class="bespoke-form">
+          <fieldset class="bespoke-step" data-step="0">
+            <legend><span>01</span>Metal<output name="metal-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="metal" value="yellow" checked><i class="metal-chip" style="--chip:#e9c46f"></i>Yellow Gold</label>
+              <label><input type="radio" name="metal" value="white"><i class="metal-chip" style="--chip:#d9dade"></i>White Gold</label>
+              <label><input type="radio" name="metal" value="rose"><i class="metal-chip" style="--chip:#e8b29e"></i>Rose Gold</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="1">
+            <legend><span>02</span>Pendant Stone<output name="stone-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="stone" value="sapphire" checked><i class="gem-chip" style="--chip:#2a45b8"></i>Sapphire</label>
+              <label><input type="radio" name="stone" value="emerald"><i class="gem-chip" style="--chip:#1f8a54"></i>Emerald</label>
+              <label><input type="radio" name="stone" value="ruby"><i class="gem-chip" style="--chip:#b81c3c"></i>Ruby</label>
+              <label><input type="radio" name="stone" value="diamond"><i class="gem-chip" style="--chip:#e4e9f0"></i>Diamond</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="2">
+            <legend><span>03</span>Chain Length<output name="length-label"></output></legend>
+            <div class="bespoke-length">
+              <svg class="neck-diagram" viewBox="0 0 120 74" aria-hidden="true">
+                <path class="neck-outline" d="M4 6C28 4 40 2 46 2M116 6C92 4 80 2 74 2M46 2C44 14 40 20 30 24M74 2C76 14 80 20 90 24"/>
+                <path data-length="0" d="M38 16C46 34 74 34 82 16"/>
+                <path data-length="1" d="M34 18C42 44 78 44 86 18"/>
+                <path data-length="2" d="M30 20C38 54 82 54 90 20"/>
+                <path data-length="3" d="M26 22C32 70 88 70 94 22"/>
+              </svg>
+              <div class="length-options">
+                <label><input type="radio" name="length" value="0">16 in <small>Princess</small></label>
+                <label><input type="radio" name="length" value="1" checked>18 in</label>
+                <label><input type="radio" name="length" value="2">20 in <small>Matinee</small></label>
+                <label><input type="radio" name="length" value="3">24 in</label>
+              </div>
+            </div>
+            <input type="range" name="length-range" min="0" max="3" step="1" value="1" aria-label="체인 길이">
+            <small class="bespoke-note">사진은 18 in을 착용한 모습이에요.</small>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="3">
+            <legend><span>04</span>Engraving<small>펜던트 뒷면</small></legend>
+            <input type="text" name="engraving" maxlength="15" autocomplete="off" placeholder="새길 문구를 입력하세요 (최대 15자)" aria-label="각인 문구">
+          </fieldset>
+          <div class="bespoke-buy">
+            <strong class="bespoke-price"></strong>
+            <button type="submit">Add to bag</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="bespoke-area" data-product="2" aria-labelledby="bespoke-title-2" hidden>
+      <div class="bespoke-scene">
+        <div class="bespoke-photo" role="img" aria-label="진주 드롭 귀걸이를 한 두상 모형"></div>
+        <div class="bespoke-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="bespoke-caption" aria-live="polite"></p>
+      </div>
+      <div class="bespoke-panel">
+        <a class="bespoke-back" href="#collection">← 컬렉션</a>
+        <p class="bespoke-eyebrow">Bespoke</p>
+        <h2 class="bespoke-title" id="bespoke-title-2">Perle Earrings</h2>
+        <form class="bespoke-form">
+          <fieldset class="bespoke-step" data-step="0">
+            <legend><span>01</span>Metal<output name="metal-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="metal" value="yellow" checked><i class="metal-chip" style="--chip:#e9c46f"></i>Yellow Gold</label>
+              <label><input type="radio" name="metal" value="white"><i class="metal-chip" style="--chip:#d9dade"></i>White Gold</label>
+              <label><input type="radio" name="metal" value="rose"><i class="metal-chip" style="--chip:#e8b29e"></i>Rose Gold</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="1">
+            <legend><span>02</span>Drop<output name="drop-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="drop" value="pearl" checked><i class="gem-chip" style="--chip:#efe7dc;border-radius:50%"></i>Pearl</label>
+              <label><input type="radio" name="drop" value="sapphire"><i class="gem-chip" style="--chip:#2a45b8"></i>Sapphire</label>
+              <label><input type="radio" name="drop" value="emerald"><i class="gem-chip" style="--chip:#1f8a54"></i>Emerald</label>
+              <label><input type="radio" name="drop" value="diamond"><i class="gem-chip" style="--chip:#e4e9f0"></i>Diamond</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="2">
+            <legend><span>03</span>Size<output name="size-label"></output></legend>
+            <div class="bespoke-length">
+              <svg class="ear-diagram" viewBox="0 0 60 70" aria-hidden="true">
+                <path d="M30 8c-12 0-18 10-16 22 2 10 8 12 8 22 0 8 6 12 12 8"/>
+                <circle data-size="0" cx="27" cy="55" r="5"/>
+                <circle data-size="1" cx="27" cy="57" r="7"/>
+                <circle data-size="2" cx="27" cy="59" r="9"/>
+              </svg>
+              <div class="size-options">
+                <label><input type="radio" name="size" value="0"><b>Mini</b>10 mm hoop</label>
+                <label><input type="radio" name="size" value="1" checked><b>Classic</b>12 mm hoop</label>
+                <label><input type="radio" name="size" value="2"><b>Statement</b>15 mm hoop</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="3">
+            <legend><span>04</span>Closure<output name="closure-label"></output></legend>
+            <div class="size-options">
+              <label><input type="radio" name="closure" value="huggie" checked><b>Huggie</b></label>
+              <label><input type="radio" name="closure" value="stud"><b>Stud post</b></label>
+              <label><input type="radio" name="closure" value="hook"><b>Hook</b></label>
+            </div>
+          </fieldset>
+          <div class="bespoke-buy">
+            <strong class="bespoke-price"></strong><small class="bespoke-note">한 쌍</small>
+            <button type="submit">Add to bag</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section class="bespoke-area" data-product="3" aria-labelledby="bespoke-title-3" hidden>
+      <div class="bespoke-scene">
+        <div class="bespoke-photo" role="img" aria-label="사파이어 토르사드 뱅글을 찬 손 모형"></div>
+        <div class="bespoke-dots" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <p class="bespoke-caption" aria-live="polite"></p>
+      </div>
+      <div class="bespoke-panel">
+        <a class="bespoke-back" href="#collection">← 컬렉션</a>
+        <p class="bespoke-eyebrow">Bespoke</p>
+        <h2 class="bespoke-title" id="bespoke-title-3">Torsade Bangle</h2>
+        <form class="bespoke-form">
+          <fieldset class="bespoke-step" data-step="0">
+            <legend><span>01</span>Metal<output name="metal-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="metal" value="yellow" checked><i class="metal-chip" style="--chip:#e9c46f"></i>Yellow Gold</label>
+              <label><input type="radio" name="metal" value="white"><i class="metal-chip" style="--chip:#d9dade"></i>White Gold</label>
+              <label><input type="radio" name="metal" value="rose"><i class="metal-chip" style="--chip:#e8b29e"></i>Rose Gold</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="1">
+            <legend><span>02</span>Twist Style<output name="twist-label"></output></legend>
+            <div class="bespoke-swatches">
+              <label><input type="radio" name="twist" value="rope" checked><i class="style-chip"><svg viewBox="4 18 52 28" aria-hidden="true"><g fill="none" stroke="#b8912f" stroke-width="3"><path d="M8 40c6-6 10-6 14 0s8 6 14 0 10-6 16 0"/><path d="M8 32c6 6 10 6 14 0s8-6 14 0 10 6 16 0"/></g></svg></i>Torsade Rope</label>
+              <label><input type="radio" name="twist" value="smooth"><i class="style-chip"><svg viewBox="4 18 52 28" aria-hidden="true"><path d="M8 36c14-8 30-8 44 0" fill="none" stroke="#b8912f" stroke-width="5" stroke-linecap="round"/></svg></i>Smooth Band</label>
+              <label><input type="radio" name="twist" value="pave"><i class="style-chip"><svg viewBox="4 18 52 28" aria-hidden="true"><path d="M8 36c14-8 30-8 44 0" fill="none" stroke="#b8912f" stroke-width="7" stroke-linecap="round"/><g fill="#fff" stroke="#bbb" stroke-width=".6"><circle cx="14" cy="32.5" r="1.8"/><circle cx="21" cy="30" r="1.8"/><circle cx="28" cy="29" r="1.8"/><circle cx="35" cy="29" r="1.8"/><circle cx="42" cy="30" r="1.8"/><circle cx="48" cy="32.5" r="1.8"/></g></svg></i>Pavé Diamond</label>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="2">
+            <legend><span>03</span>Wrist Size<output name="size-label"></output></legend>
+            <div class="bespoke-length">
+              <svg class="wrist-diagram" viewBox="0 0 90 60" aria-hidden="true">
+                <path d="M4 22h46c10 0 18-8 30-6M4 40h46c10 0 20 6 32 4"/>
+                <ellipse data-size="0" cx="40" cy="31" rx="5" ry="11"/>
+                <ellipse data-size="1" cx="40" cy="31" rx="6" ry="14"/>
+                <ellipse data-size="2" cx="40" cy="31" rx="7" ry="17"/>
+              </svg>
+              <div class="size-options">
+                <label><input type="radio" name="size" value="0"><b>S</b>6.0 in · 15.2 cm</label>
+                <label><input type="radio" name="size" value="1" checked><b>M</b>6.5 in · 16.5 cm</label>
+                <label><input type="radio" name="size" value="2"><b>L</b>7.0 in · 17.8 cm</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="bespoke-step" data-step="3">
+            <legend><span>04</span>Engraving<small>뱅글 안쪽</small></legend>
+            <input type="text" name="engraving" maxlength="15" autocomplete="off" placeholder="새길 문구를 입력하세요 (최대 15자)" aria-label="각인 문구">
+          </fieldset>
+          <div class="bespoke-buy">
+            <strong class="bespoke-price"></strong>
+            <button type="submit">Add to bag</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <div class="bespoke-flyer" hidden aria-hidden="true"><canvas></canvas></div>
+    <section class="story-scenes" aria-label="원석에서 선물까지" hidden>
+      <div class="story-stage">
+        <div class="story-frame" data-scene="0"><img src="images/scenes/1-gemstone-sapphire.png" alt="공중에 뜬 오벌 블루 사파이어">
+          <img class="gem-alt" data-stone="1" src="images/scenes/1-gemstone-emerald.png" alt="공중에 뜬 오벌 에메랄드">
+          <img class="gem-alt" data-stone="2" src="images/scenes/1-gemstone-ruby.png" alt="공중에 뜬 오벌 루비">
+          <img class="gem-alt" data-stone="3" src="images/scenes/1-gemstone-diamond.png" alt="공중에 뜬 오벌 다이아몬드"></div>
+        <div class="story-frame" data-scene="1"><img src="images/scenes/2-gemstone-four.png" alt="받침대 위의 사파이어, 에메랄드, 루비, 다이아몬드"></div>
+        <div class="story-frame" data-scene="2"><img src="images/scenes/3-engraving.png" alt="A&amp;E가 새겨진 금 펜던트 뒷면">
+          <div class="engrave-cover" aria-hidden="true"><img src="images/scenes/3-engraving.png" alt=""></div>
+          <i class="engrave-spark" aria-hidden="true"></i>
+        </div>
+        <div class="story-frame" data-scene="3"><img class="gift-img" src="images/scenes/gift-0.png" alt="네이비 벨벳 상자에 담긴 사파이어 목걸이"><img class="gift-img" src="images/scenes/gift-1.png" alt=""><img class="gift-img" src="images/scenes/gift-2.png" alt=""><img class="gift-img" src="images/scenes/gift-3.png" alt=""><img class="gift-img" src="images/scenes/gift-4.png" alt=""><img class="gift-img" src="images/scenes/gift-5.png" alt=""><img class="gift-img" src="images/scenes/gift-6.png" alt=""></div>
+        <div class="story-frame" data-scene="4" aria-hidden="true"></div>
+        <div class="story-frame" data-scene="5"><img src="images/scenes/6-delivery.png" alt="AURÉLLE 쇼핑백에 담긴 선물 상자"></div>
+      </div>
+      <ol class="gift-steps" aria-hidden="true"><li>담기</li><li>닫기</li><li>묶기</li><i></i></ol>
+      <div class="story-copy" data-scene="0"><p>01 · Gemstone</p><h2>하나의 원석에서 시작해요</h2><span>AURÉLLE의 주얼리는 직접 고른 원석 하나에서 시작해요. 색과 투명도, 컷을 하나씩 확인해서 골라요.</span>
+        <div class="gem-pick" role="group" aria-label="원석 선택">
+          <button type="button" aria-label="Sapphire" aria-pressed="true" style="--c:#1f3fb0"></button>
+          <button type="button" aria-label="Emerald" aria-pressed="false" style="--c:#1d7a4a"></button>
+          <button type="button" aria-label="Ruby" aria-pressed="false" style="--c:#b3182b"></button>
+          <button type="button" aria-label="Diamond" aria-pressed="false" style="--c:#e4ebf0"></button>
+        </div>
+        <em class="gem-name"><b>Midnight Sapphire</b> 스리랑카</em></div>
+      <div class="story-copy" data-scene="1"><p>01 · Gemstone</p><h2>네 가지 원석</h2><ul><li><b>Sapphire</b>스리랑카</li><li><b>Emerald</b>콜롬비아</li><li><b>Ruby</b>미얀마</li><li><b>Diamond</b>GIA 감정서</li></ul></div>
+      <div class="story-copy" data-scene="2"><p>02 · Engraving</p><h2>마음을 새겨요</h2><span>펜던트 뒷면과 뱅글 안쪽에 이니셜이나 짧은 문구를 최대 15자까지 손으로 새겨 드려요.</span></div>
+      <div class="story-copy" data-scene="3"><p>03 · Gifting</p><h2>선물이 되는 순간</h2><span>모든 주얼리는 네이비 벨벳을 깐 크림색 가죽 상자에 담겨요.</span></div>
+      <div class="story-copy" data-scene="4"><p>03 · Gifting</p><h2>리본과 메시지 카드</h2><span>손으로 묶은 새틴 리본과, 직접 고른 문구를 적은 메시지 카드를 함께 보내요.</span></div>
+      <div class="story-copy" data-scene="5"><p>04 · Delivery</p><h2>문 앞까지 안전하게</h2><ul><li><b>무료 포장</b>상자 · 리본 · 카드</li><li><b>보험 배송</b>2–3일 안에 도착</li><li><b>30일 교환</b>사이즈 · 각인 전</li></ul><a href="#collection">컬렉션 다시 보기 ↑</a></div>
+    </section>
+    <div class="paper-opening" aria-label="AURÉLLE 인트로">
+      <img class="paper-frame" src="story/paper/0.webp" alt="">
+      <div class="paper-brand">
+        <svg viewBox="0 0 220 200" aria-hidden="true">
+          <g class="logo-loop">
+            <path d="M69 99C-27 95 -9 238 85 177L147 132Q164 119 182 127Q167 111 141 121L79 166C12 213 -10 108 69 99Z"/>
+            <path d="M151 99C247 95 229 238 135 177L73 132Q56 119 38 127Q53 111 79 121L144 166C211 213 230 108 151 99Z"/>
+          </g>
+          <path class="logo-a" d="M56 123 108 4H113L164 122 144 124 103 32 65 123Z"/>
+          <path class="logo-stone" d="M110 117Q90 93 110 67Q130 93 110 117Z"/>
+        </svg>
+        <img class="paper-wordmark" src="brand/wordmark.svg" alt="AURÉLLE">
+      </div>
+      <a class="paper-skip" href="#model">영상 바로 보기</a>
+      <a class="paper-cue" href="#model">스크롤하여 시작 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  </div>
+    <section id="collection">
+      <div class="collection-head">
+        <h2>The Collection</h2>
+        <div class="collection-tools">
+          <p class="collection-choice">주얼리에 커서를 올려 3D로 살펴보세요.</p>
+          <button type="button">상품 자세히 보기 ↗</button>
+        </div>
+      </div>
+      <div class="grid" id="products"></div>
+    </section>
+  </main>
+  <footer><span>© AURÉLLE</span><button onclick="story()">The Craft</button><a href="#">Back to top ↑</a></footer>
+  <dialog id="drawer" aria-label="AURÉLLE">
+    <button id="close" aria-label="Close" onclick="drawer.close()">×</button>
+    <div id="panel"></div>
+  </dialog>
+</body>
+</html>

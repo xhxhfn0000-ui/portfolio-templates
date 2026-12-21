@@ -1,0 +1,19 @@
+.necklace-demo-note {
+  position:fixed; left:50%; bottom:3.2vh; translate:-50% 0; z-index:13;
+  display:flex; align-items:center; gap:18px; padding:9px 13px 9px 16px;
+  max-width:94vw; color:#462816; background:#fbf0e3;
+  box-shadow:0 3px 15px #62472924; font-size:13px;
+}
+.necklace-demo-note button,.necklace-demo-back {
+  padding:8px 12px; background:#25334a; color:#fff8ec; white-space:nowrap; font-size:13px;
+}
+.necklace-demo[hidden] { display:none }
+.necklace-demo {
+  position:fixed; inset:0; z-index:14; border:0; padding:0; overflow:hidden; color:#462816;
+}
+.necklace-demo-wash,.necklace-demo-photo { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0 }
+.necklace-demo-wash { background:#f2eadf }
+.necklace-demo-photo { display:block; object-fit:contain }
+.necklace-demo-model { position:absolute; top:0; left:0; pointer-events:none }
+.necklace-demo-model canvas { position:absolute; width:100%; height:100% }
+.necklace-demo-back { position:absolute; right:3vw; bottom:3vh; }
